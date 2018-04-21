@@ -1,0 +1,11 @@
+import sys  #系统库
+import urllib2 #常用的URL库
+import re #正则库
+def getHtml(url):
+    header = {"User-Agent":"Mozilla/5.0 (Windows NT 6.3; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2272.118 UBrowser/5.2.2603.1 Safari/537.36"}
+    request = urllib2.Request(url=url,headers=header) #模拟浏览器进行访问
+    response = urllib2.urlopen(request)
+    text = response.read()
+    pattern1=re.search('var totalcapital = (.*) .*',text)
+    pattern2=re.search('var currcapital = (.*) .*',text)
+    return pattern1.group(1),pattern2.group(1)
